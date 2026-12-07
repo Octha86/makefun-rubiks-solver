@@ -60,11 +60,11 @@ the seeded scrambles, verifying every solution with its own simulator.
 
 ## Validation results (honest summary)
 
-Measured locally on 6 December 2026 with the default 20,000,000-node budget:
+Measured locally on 6 December 2026 with the default 60,000,000-node budget:
 
 - Move tests: 18/18 passed.
 - Kit practice set: 10/10 cubes solved and independently verified, mean
-  solution length 19.8 HTM (median 20, max 21), about 10 s wall for all
+  solution length 19.6 HTM (median 20, max 21), about 30 s wall for all
   ten cubes including table construction (limit: 60 s).
 - Seeded benchmark: 102/102 scrambles (16–18 HTM, three seeds) solved and
   verified, mean length about 18.7–19.1 HTM per seed, max 22.

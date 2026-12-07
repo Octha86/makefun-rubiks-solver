@@ -269,7 +269,7 @@ function mergeMoves(moves) {
 // Move order for phase 1: U/D first, then R/L, then F/B.
 const PHASE1_ORDER = [0, 2, 1, 9, 11, 10, 3, 5, 4, 12, 14, 13, 6, 8, 7, 15, 17, 16];
 
-export function solveCubie(start, budget = 20000000) {
+export function solveCubie(start, budget = 60000000) {
   const T = buildTables();
   const twist0 = encodeTwist(start.co), flip0 = encodeFlip(start.eo),
     slice0 = encodeSlice(start.ep);
@@ -282,7 +282,7 @@ export function solveCubie(start, budget = 20000000) {
     const path = [];
     // Per-leaf node cap: one unlucky G1 state must not eat the whole budget
     // proving phase-2 depths while other phase-1 paths wait unexplored.
-    const nodeCap = 300000, startNodes = nodes;
+    const nodeCap = 3000000, startNodes = nodes;
     let localAbort = false;
     function dfs(rem, a, b, c, lastFace) {
       if (++nodes > budget) { aborted = true; return false; }
@@ -373,7 +373,7 @@ export function solveCubie(start, budget = 20000000) {
       if (quick(d1, twist0, flip0, slice0, -1)) tryPhase2([...path]);
     }
   }
-  for (let d1 = Math.max(lb1, 1); d1 <= 12 && !aborted; d1++) {
+  for (let d1 = Math.max(lb1, 1); d1 <= 14 && !aborted; d1++) {
     if (best !== null && d1 >= bestLen) break;
     dfsPhase1(d1, twist0, flip0, slice0, -1, []);
   }
